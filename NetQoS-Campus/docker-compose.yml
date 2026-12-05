@@ -1,0 +1,12 @@
+services:
+  netqos:
+    build: ./server
+    image: netqos-campus:latest
+    container_name: netqos-campus
+    ports:
+      - "8000:8000"
+      - "8501:8501"
+    volumes:
+      - ./data:/app/data
+    init: true
+    restart: unless-stopped
